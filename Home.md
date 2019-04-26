@@ -25,22 +25,27 @@ TensorIO iOS project roadmap as of April, 2019.
   </tr>
   <tr>
     <td>0.7.0</td>
-    <td>Deploy / Trainable models</td>
+    <td>Trainable models</td>
+    <td>Q2 19 (May)</td>
+  </tr>
+<tr>
+    <td>0.7.x</td>
+    <td>Patch fixes and improvements</td>
     <td>Q2 19 (May)</td>
   </tr>
   <tr>
     <td>0.8.0</td>
-    <td>Deploy / Federated learning</td>
-    <td>Q2 19 (May/June)</td>
+    <td>Deploy</td>
+    <td>Q2 19 (May)</td>
   </tr>
   <tr>
     <td>0.9.0</td>
-    <td>Stabilize public API</td>
-    <td>Q3 19 (July)</td>
+    <td>Federated learning</td>
+    <td>Q2 19 (May/June)</td>
   </tr>
   <tr>
     <td>1.0.0</td>
-    <td>Version 1.0 public release</td>
+    <td>Stabilize API, version 1.0 public release</td>
     <td>Q3 19 (July/August)</td>
   </tr>
 </table>
