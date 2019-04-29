@@ -28,7 +28,7 @@ TensorIO iOS project roadmap as of April, 2019.
     <td>Q2 19 (April)</td>
   </tr>
   <tr>
-    <td></td>
+    <td>✅</td>
     <td>0.7.0</td>
     <td>Trainable models</td>
     <td>Q2 19 (May)</td>
