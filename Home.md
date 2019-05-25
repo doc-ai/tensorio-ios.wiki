@@ -58,3 +58,7 @@ TensorIO iOS project roadmap as of April, 2019.
     <td>Q3 19 (July/August)</td>
   </tr>
 </table>
+
+## Stretch Goals
+
+- Core implementation in cross-platform C++
