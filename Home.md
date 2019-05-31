@@ -46,7 +46,7 @@ TensorIO iOS project roadmap as of April, 2019.
     <td>Q2 19 (May)</td>
   </tr>
   <tr>
-    <td></td>
+    <td>✅</td>
     <td>0.9.0</td>
     <td>Federated learning</td>
     <td>Q2 19 (May/June)</td>
