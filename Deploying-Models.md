@@ -1,6 +1,6 @@
 ## Packaging Models with an Application
 
-Models may be packaged directly with an application and loaded from the filesystem.
+Models may be packaged directly with an application and loaded from the filesystem. This will often be a first step before you deploy updates to those models from server infrastructure. For more information on packing models with an application, see [Packaging Models](https://github.com/doc-ai/tensorio-ios/wiki/Packaging-Models).
 
 ## Model Identifiers
 
