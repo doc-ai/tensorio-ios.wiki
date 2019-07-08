@@ -48,7 +48,10 @@ NSURL *baseURL = [NSURL URLWithString:@"https://myserver.com/path/v1"];
 With a URL Session configured and the server URL in hand, you are ready to set up the client:
 
 ```objc
-TIOModelRepositoryClient *client = [[TIOModelRepositoryClient alloc] initWithBaseURL:baseURL session:URLSession downloadSession:nil];
+TIOModelRepositoryClient *client = [[TIOModelRepositoryClient alloc] 
+  initWithBaseURL:baseURL 
+  session:URLSession 
+  downloadSession:nil];
 ```
 
 ### Background Sessions
