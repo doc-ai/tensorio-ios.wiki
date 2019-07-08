@@ -106,8 +106,18 @@ In the second step you must handle background URL Session events from your appli
 
 Here, the OS is providing a completion handler for a background URL Session that must be called when a background task is completed. Because an application may have more than one background session, a unique identifier is used to associate a handler with a session. We receive the unique identifier and completion handler from the OS, check that the identifier matches the one we configured our URL Session with, and send that completion handler to a utility class which holds onto it and makes it available to the repository client, which calls it when it has completed a download task.
 
+Now, if you go to download or update a model in the simulator and send the application to the background while the download is taking place, you will see the download pause briefly and then continue after the OS has moved the task into the background.
+
 ### TIOModelUpdater
 
-...
+Using a `TIOModelRepositoryClient` directly can be tedious, as you will often need to make multiple asynchronous calls to accomplish a given task. If you only need to update models that are pre-packaged with an application then you can use the `TIOModelUpdater` class. With a single method, this class encapsulates the multiple API calls needed to update a model, downloads a model bundle, validates it, and updates the existing model on the filesystem in place.
+
+A `TIOModelUpdater` takes a `TIOModelRepositoryClient` and a model bundle on initialization. Use the client you previously initialized, and use an instance of `TIOModelBundle` that points to a model bundle on the filesystem:
+
+```objc
+TIOModelRepositoryClient *client = [[TIOModelRepositoryClient alloc] initWithBaseURL:baseURL session:URLSession downloadSession:downloadSession];
+TIOModelBundle *bundle = [[TIOModelBundle alloc] initWithPath:@"/path/to/modelbundle"];
+TIOModelUpdater *updater = [[TIOModelUpdater alloc] initWithModelBundle:bundle repository:client];
+```
 
 Last updated 7/8/19.
