@@ -138,7 +138,7 @@ Begin updating a model with a single method call, which will check for an update
 }];
 ```
 
-If you are actively using the model you should immediately reload it once the update is complete
+If you are actively using the model you should immediately reload it once the update is complete.
 
 ~
 
