@@ -72,7 +72,41 @@ Refer to the `TIOModelRepositoryClient` header files for a list of available met
 
 ### Background Sessions
 
-...
+Model downloads will often require some time. If the user backgrounds your application while a download is taking place, the OS may pause or terminate the download. For this reason you will typically want to configure support for background activity on the download URL Session. In the previous example we passed nil to the client for the download session. Here we will configure one with support for background activity.
+
+There are two steps to support background file downloads on a repository client. The first requires you to configure a custom URL Configuration with a unique identifier and to prepare a URL Session Delegate that knows how to respond to background session callbacks. Both these items must be passed to your custom URL Session. We provide utility classes to help here.
+
+The second step requires responding to background URL Session events on the application delegate, which involves the unique identifier used with the URL Configuration.
+
+First set up the custom download session:
+
+```objc
+NSURLSessionConfiguration *backgroundConfiguration = [NSURLSessionConfiguration backgroundSessionConfigurationWithIdentifier:TIOModelRepositoryClient.backgroundSessionIdentifier];
+
+TIOMRClientSessionDelegate *delegate = [[TIOMRClientSessionDelegate alloc] init];
+
+NSURLSession *downloadSession = [NSURLSession sessionWithConfiguration:backgroundConfiguration delegate:delegate delegateQueue:nil];
+```
+
+And initialize your client with it:
+
+```objc
+TIOModelRepositoryClient *client = [[TIOModelRepositoryClient alloc] initWithBaseURL:baseURL session:URLSession downloadSession:downloadSession];
+```
+
+Notice that we create a background session configuration with an identifier provided by `TIOModelRepositoryClient`, create an instance of a `TIOMRClientSessionDelegate` session delegate, a helper utility which acts as a proxy and forwards delegate callbacks to the repository client, and then instantiate a URL Session with these two objects.
+
+In the second step you must handle background URL Session events from your application delegate. Add the following method and code to your application delegate class:
+
+```objc
+- (void)application:(UIApplication *)application handleEventsForBackgroundURLSession:(nonnull NSString *)identifier completionHandler:(nonnull void (^)(void))completionHandler {
+  if ([identifier isEqualToString:TIOModelRepositoryClient.backgroundSessionIdentifier]) {
+    TIOMRClientBackgroundSessionHandler.sharedInstance.handler = completionHandler;
+  }
+}
+```
+
+Here, the OS is providing a completion handler for a background URL Session that must be called when a background task is completed. Because an application may have more than one background session, a unique identifier is used to associate a handler with a session. We receive the unique identifier and completion handler from the OS, check that the identifier matches the one we configured our URL Session with, and send that completion handler to a utility class which holds onto it and makes it available to the repository client, which calls it when it has completed a download task.
 
 ### TIOModelUpdater
 
