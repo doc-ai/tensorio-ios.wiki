@@ -6,7 +6,7 @@ Models may be packaged directly with an application and loaded from the filesyst
 
 A model is uniquely identified by a triple of information: (model id, hyperparameters id, checkpoint id).
 
-## Deploying and Updating Models with TensorIO Models
+## Deploying and Updating Models with Tensor/IO Models
 
 [Tensor/IO Models](https://github.com/doc-ai/tensorio-models) is our server application which supports the live deployment of models to device. Tensor/IO includes a corresponding client in its Deploy module that can list, retrieve, and update models from deployment infrastructure.
 
