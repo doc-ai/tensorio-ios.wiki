@@ -48,11 +48,27 @@ NSURL *baseURL = [NSURL URLWithString:@"https://myserver.com/path/v1"];
 With a URL Session configured and the server URL in hand, you are ready to set up the client:
 
 ```objc
-TIOModelRepositoryClient *client = [[TIOModelRepositoryClient alloc] 
-  initWithBaseURL:baseURL 
-  session:URLSession 
-  downloadSession:nil];
+TIOModelRepositoryClient *client = [[TIOModelRepositoryClient alloc] initWithBaseURL:baseURL session:URLSession downloadSession:nil];
 ```
+
+### Using the Client
+
+The repository client implements all the primitive GET and download methods you need to interact with the server. Each method is executed asynchronously off the main thread and takes a callback which returns the parsed results or an error, also executed off the main thread.
+
+For example, to execute a health check against the server:
+
+```objc
+[client GETHealthStatus:^(TIOMRStatus * _Nullable response, NSError * _Nullable error) {
+  if (error) {
+    // handle error
+    return;
+  }
+        
+  NSLog(@"%@", status);
+}];
+```
+
+Refer to the `TIOModelRepositoryClient` header files for a list of available methods and for more information about them.
 
 ### Background Sessions
 
