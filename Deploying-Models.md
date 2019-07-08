@@ -120,4 +120,26 @@ TIOModelBundle *bundle = [[TIOModelBundle alloc] initWithPath:@"/path/to/modelbu
 TIOModelUpdater *updater = [[TIOModelUpdater alloc] initWithModelBundle:bundle repository:client];
 ```
 
+Begin updating a model with a single method call, which will check for an update, download it, validate it, and update the model in place:
+
+```objc
+[updater updateWithValidator:nil callback:^(BOOL updated, NSURL * _Nullable updatedBundleURL, NSError * _Nullable error) {
+  if (error != nil) {
+    // handle error
+    return;
+  }
+
+  if (!updated) {
+    // nothing to do
+    return;
+  }
+  
+  // Reload the model from the updated URL if you are using it     
+}];
+```
+
+If you are actively using the model you should immediately reload it once the update is complete
+
+~
+
 Last updated 7/8/19.
