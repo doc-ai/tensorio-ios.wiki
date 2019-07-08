@@ -31,10 +31,24 @@ A repository client will typically require a custom URL Session, so the first st
 NSURLSessionConfiguration *configuration = NSURLSessionConfiguration.defaultSessionConfiguration;
     
 configuration.HTTPAdditionalHeaders = @{
-  @"Authorization": authToken
+  @"Authorization": @"YourAuthToken"
 };
     
 NSURLSession *URLSession = [NSURLSession sessionWithConfiguration:configuration];
+```
+
+The client uses a separate URL Session for file downloads which does not require an authorization token, and if you are not supporting background sessions, you can leave this value empty.
+
+Finally, you'll need the URL of your Tensor/IO Models server:
+
+```objc
+NSURL *baseURL = [NSURL URLWithString:@"https://myserver.com/path/v1"];
+```
+
+With a URL Session configured and the server URL in hand, you are ready to set up the client:
+
+```objc
+TIOModelRepositoryClient *client = [[TIOModelRepositoryClient alloc] initWithBaseURL:baseURL session:URLSession downloadSession:nil];
 ```
 
 ### Background Sessions
