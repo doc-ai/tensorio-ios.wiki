@@ -19,6 +19,6 @@ target 'App' do
 end
 ```
 
-All direct interaction with the Tensor/IO Models server API takes place through an instance of `TIOModelRepositoryClient`. If you want to retrieve a list of models available from your server infrastructure, 
+All direct interaction with the Tensor/IO Models server API takes place through an instance of `TIOModelRepositoryClient`. If you want to retrieve a list of models available from your server infrastructure or dynamically install new models, you will need to use with this class. If, however, you are only interested in keeping pre-packaged models updated, you can use the `TIOModelUpdater` utility class, whose sole purpose is to check for model updates, download, and install them. It is injected with an instance of `TIOModelRepositoryClient` when it is initialized, so you will still require some familiarity with that class.
 
 Last updated 7/8/19.
