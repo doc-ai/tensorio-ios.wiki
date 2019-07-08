@@ -22,8 +22,6 @@ So that this field in the model.json file might look like:
 
 Note that this format is simply a URL with the "tio" scheme and no server, and it corresponds directly to the path of the model on a Tensor/IO server.
 
-A model
-
 ## Deploying and Updating Models with Tensor/IO Models
 
 [Tensor/IO Models](https://github.com/doc-ai/tensorio-models) is our server application which supports the live deployment of models to device. Tensor/IO includes a corresponding client in its Deploy module that can list, retrieve, and update models from deployment infrastructure.
