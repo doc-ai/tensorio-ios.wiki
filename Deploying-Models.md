@@ -8,7 +8,7 @@ A model is uniquely identified by a triple of information: (model id, hyperparam
 
 ## Deploying and Updating Models with TensorIO Models
 
-[Tensor/IO Models](https://github.com/doc-ai/tensorio-models) is our server application for the live deployment of models to device. Tensor/IO includes a corresponding client in its Deploy module that can list, retrieve, and update models from deployment infrastructure.
+[Tensor/IO Models](https://github.com/doc-ai/tensorio-models) is our server application which supports the live deployment of models to device. Tensor/IO includes a corresponding client in its Deploy module that can list, retrieve, and update models from deployment infrastructure.
 
 Install the `Deploy` module with Tensor/IO by adding it to your pod file, and run pod install:
 
