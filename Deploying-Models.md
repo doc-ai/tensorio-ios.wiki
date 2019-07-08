@@ -4,7 +4,25 @@ Models may be packaged directly with an application and loaded from the filesyst
 
 ## Model Identifiers
 
-A model is uniquely identified by a triple of information: (model id, hyperparameters id, checkpoint id).
+A model stored on a Tensor/IO Models server is uniquely identified by a triple of information: (model id, hyperparameters id, checkpoint id). These are arbitrary strings that you can set in any way you like.
+
+From the client's side, the Model Bundle and Model classes share a single string identifier that is taken from a model bundle's model.json file. Models that you intend to package and deploy with a Tensor/IO models server must provide that triple of information in the following format:
+
+```
+tio:///models/{model-id}/hyperparameters/{hyperparameters-id}/checkpoints/{checkpoint-id}
+```
+
+So that this field in the model.json file might look like:
+
+```json
+{
+  "id": "tio:///models/{model-id}/hyperparameters/{hyperparameters-id}/checkpoints/{checkpoint-id}",
+}
+```
+
+Note that this format is simply a URL with the "tio" scheme and no server, and it corresponds directly to the path of the model on a Tensor/IO server.
+
+A model
 
 ## Deploying and Updating Models with Tensor/IO Models
 
