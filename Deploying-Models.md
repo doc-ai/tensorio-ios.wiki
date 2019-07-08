@@ -23,4 +23,16 @@ All direct interaction with the Tensor/IO Models server API takes place through 
 
 If, however, you are only interested in keeping pre-packaged models updated, you can use the `TIOModelUpdater` utility class, whose sole purpose is to check for model updates, download, and install them. It is injected with an instance of `TIOModelRepositoryClient` when it is initialized, so you will still require some familiarity with that class.
 
+### TIOModelRepositoryClient
+
+...
+
+### Background Sessions
+
+...
+
+### TIOModelUpdater
+
+...
+
 Last updated 7/8/19.
