@@ -19,13 +19,23 @@ target 'App' do
 end
 ```
 
-All direct interaction with the Tensor/IO Models server API takes place through an instance of `TIOModelRepositoryClient`. If you want to retrieve a list of models available from your server infrastructure or dynamically install new models, you will need to use with this class. 
+All direct interaction with the Tensor/IO Models server API takes place through an instance of `TIOModelRepositoryClient`. If you want to retrieve a list of models available from your server infrastructure or dynamically install new models, you will need to use this class. 
 
 If, however, you are only interested in keeping pre-packaged models updated, you can use the `TIOModelUpdater` utility class, whose sole purpose is to check for model updates, download, and install them. It is injected with an instance of `TIOModelRepositoryClient` when it is initialized, so you will still require some familiarity with that class.
 
 ### TIOModelRepositoryClient
 
-...
+A repository client will typically require a custom URL Session, so the first step towards setting up a client is the creation of a custom URL Session and configuration. The Tensor/IO Models server requires an authorization token, so you'll add that to your custom configuration:
+
+```objc
+NSURLSessionConfiguration *configuration = NSURLSessionConfiguration.defaultSessionConfiguration;
+    
+configuration.HTTPAdditionalHeaders = @{
+  @"Authorization": authToken
+};
+    
+NSURLSession *URLSession = [NSURLSession sessionWithConfiguration:configuration];
+```
 
 ### Background Sessions
 
