@@ -82,9 +82,7 @@ First set up the custom download session:
 
 ```objc
 NSURLSessionConfiguration *backgroundConfiguration = [NSURLSessionConfiguration backgroundSessionConfigurationWithIdentifier:TIOModelRepositoryClient.backgroundSessionIdentifier];
-
 TIOMRClientSessionDelegate *delegate = [[TIOMRClientSessionDelegate alloc] init];
-
 NSURLSession *downloadSession = [NSURLSession sessionWithConfiguration:backgroundConfiguration delegate:delegate delegateQueue:nil];
 ```
 
