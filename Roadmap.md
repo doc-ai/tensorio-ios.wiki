@@ -1,5 +1,7 @@
 TensorIO iOS project roadmap as of April, 2019.
 
+_Note that as of August 1, 2019, Deployment and Federated Learning code have been moved to a private repository for intellectual property reasons._
+
 <table>
   <tr>
     <th>Status</th>
