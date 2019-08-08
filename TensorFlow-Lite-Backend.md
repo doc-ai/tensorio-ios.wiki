@@ -101,6 +101,6 @@ $ toco \
 
 And that's it. You should end up with a file in your working directory with whatever name you set `OUTPUT_FILE` to, in our case, *model.tflite*.
 
-And with that file, you're ready to [package your model]().
+And with that file, you're ready to [package your model](https://github.com/doc-ai/tensorio-ios/wiki/Packaging-Models).
 
 Last updated 8/08/19.
