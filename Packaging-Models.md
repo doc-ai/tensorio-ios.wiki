@@ -6,4 +6,4 @@ TFLite is a lightweight library used to run a subset of TensorFlow models in con
 
 For more information on converting models to the TF Lite format, see the [TensorFlow Lite Backend](https://github.com/doc-ai/tensorio-ios/wiki/TensorFlow-Lite-Backend) page.
 
-Last updated 6/8/19.
+Last updated 8/8/19.
