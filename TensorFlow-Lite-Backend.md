@@ -81,7 +81,7 @@ $ freeze_graph --input_saved_model_dir $MODEL_DIR --output_graph $OUTPUT_GRAPH -
 
 ### Convert to TF Lite
 
-Finally we'll use the toco command line utility to convert our frozen graph into a tensorflow lite compatible file. We'll the environmental variables we set up earlier, in addition to one for the output of this command:
+Finally we'll use the toco command line utility to convert our frozen graph into a tensorflow lite compatible file. We'll use the environmental variables we set up earlier, in addition to one for the output of this command:
 
 ```
 $ OUTPUT_FILE=model.tflite
