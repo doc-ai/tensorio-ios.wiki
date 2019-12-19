@@ -55,7 +55,7 @@ _Note that as of August 1, 2019, Deployment and Federated Learning code has been
     <td></td>
     <td>1.0.0</td>
     <td>Stabilize API, version 1.0 public release</td>
-    <td>Q3 19 (July/August)</td>
+    <td>Q1 20</td>
   </tr>
 </table>
 
