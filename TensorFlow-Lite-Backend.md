@@ -53,7 +53,7 @@ signature_def['serving_default']:
         name: sigmoid:0
 ```
 
-In my case I have an input layer named `image` (the trailing ':0' can be disregarded unless you have more than one layer with this name), and two output layers. The one I'm interested in is `sigmoid`. Disregarding the batch dimension, the shapes are `128,128,3` and `[1]`, respectively, although we won't use the output shape in the next command.
+In my case I have an input layer named `image` (the trailing ':0' can be disregarded unless you have more than one layer with this name), and two output layers. The one I'm interested in is `sigmoid`. Disregarding the batch dimension, the shapes are `[128,128,3]` and `[1]`, respectively, although we won't use the output shape in the next command.
 
 Set the following environmental variables to those values:
 
