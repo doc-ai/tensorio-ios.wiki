@@ -55,6 +55,8 @@ signature_def['serving_default']:
 
 In my case I have an input layer named `image` (the trailing ':0' can be disregarded unless you have more than one layer with this name), and two output layers. The one I'm interested in is `sigmoid`. Disregarding the batch dimension, the shapes are `[128,128,3]` and `[1]`, respectively, although we won't use the output shape in the next command.
 
+If you receive a "Shapes must be equal rank" error when running the toco command below, trying including a batch dimension with a size of one: `[1,128,128,3]`.
+
 Set the following environmental variables to those values:
 
 ```
