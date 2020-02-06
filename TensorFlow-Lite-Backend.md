@@ -1,5 +1,3 @@
-Additional information about TensorFlow Lite compatibility forthcoming.
-
 ## Converting Models to the TensorFlow Lite Format
 
 TFLite is a lightweight library used to run a subset of TensorFlow models in constrained environments, such as mobile devices. Tensor/IO includes support for TF Lite models, but to use your models with the TF Lite backend you must first convert them to that format.
@@ -105,4 +103,4 @@ And that's it. You should end up with a file in your working directory with what
 
 And with that file, you're ready to [package your model](https://github.com/doc-ai/tensorio-ios/wiki/Packaging-Models).
 
-Last updated 8/08/19.
+Last updated 2/5/20.
