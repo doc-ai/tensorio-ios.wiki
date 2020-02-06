@@ -258,7 +258,7 @@ loss = tf.losses.sigmoid_cross_entropy(
 
 We will also want to report this loss during mobile training, so note the name of that output for use in the model.json file.
 
-As for inference, we also have an image input with a shape. In this case the layer is named `image` (the trailing ':0' can be disregarded unless you have more than one layer with this name) and its shape is `[-1,128,128,3]`. We'll refer to those values in the model.json file.
+As for intpus, we have an image input with a shape. In this case the layer is named `image` (the trailing ':0' can be disregarded unless you have more than one layer with this name) and its shape is `[-1,128,128,3]`. We'll refer to those values in the model.json file.
 
 Notice that the explicitly named placeholders you added for the model's labels do not appear in the signature def. You must use the names and shapes you specified in the `model_fn`.
 
