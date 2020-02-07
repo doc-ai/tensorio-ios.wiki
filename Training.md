@@ -34,7 +34,7 @@ And do the same for the variables data file from your original embedded model:
 $ xxd variables.data-00000-of-00001 > original.hexdump
 ```
 
-Finally diff the two files and pipe it the word count command requesting the number of lines:
+Finally diff the two hexdumps and pipe it the word count command requesting the number of lines:
 
 ```
 $ diff update.hexdump original.hexdump | wc -l
