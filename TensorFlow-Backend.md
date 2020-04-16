@@ -130,7 +130,7 @@ For more information about packaging models for deployment, see [Packaging-Model
 
 # Training
 
-Preparing models for training on device with the TensorFlow backend requires a little more preparation. You will need to make a number of changes to your `model_fn` and then you will have to export the model for training using an experimental mode and a modified `serving_input_receiver_fn`.
+Preparing models for training on device with the TensorFlow backend requires a little more preparation. You will need to make a number of changes to your `model_fn` and then you will have to export the model for training using an experimental mode and a modified serving input receiver function.
 
 ### Prep
 
