@@ -130,7 +130,7 @@ For more information about packaging models for deployment, see [Packaging-Model
 
 # Training
 
-Preparing models for training on device with the TensorFlow backend requires a little more preparation. You will need to make a number of changes to your `model_fn` and then you will have to export the model for training using an experimental mode.
+Preparing models for training on device with the TensorFlow backend requires a little more preparation. You will need to make a number of changes to your `model_fn` and then you will have to export the model for training using an experimental mode and a modified `serving_input_receiver_fn`.
 
 ### Prep
 
@@ -145,7 +145,7 @@ $ which saved_model_cli
 
 You must make a number of changes to your `model_fn` to export a model for training.
 
-1. Prepare named input placeholders for the model's output
+1. Acquire the model's labels from the feature paramater
 2. Explicitly name the call to your optimizer's minimization operation
 3. Remove unsupported ops 
 
@@ -158,16 +158,14 @@ def model_fn(features, labels, mode, params):
   # ...
 ```
 
-When exporting for training, the `features` parameter will be set as expected, and the `mode` will be set to `tf.estimator.ModeKeys.TRAIN`, but the `labels` parameter will be unfilled and have a value of `None`. We have to check for that in the `model_fn` code and set up placeholders for the labels if that is the case.
+When exporting for training, the `features` parameter will be set as expected, and the `mode` will be set to `tf.estimator.ModeKeys.TRAIN`, but the `labels` parameter will be unfilled and have a value of `None`. We have to check for that in the `model_fn` code and get the placeholders for the labels from the `features` parameter instead. We'll make sure the `features` parameter has a labels key with modifications to the serving input receiver function below.
 
-For example, I might have a binary classification model where the label will be a single value, 0 or 1. In my `model_fn`, prior to referencing the `labels` tensor, I should check if it is `None` and if it is set up an equivalent placeholder for it:
+For now, add this near the top of your model function before labels is used:
 
 ```python
 if labels is None: # during training export
-  labels = tf.placeholder(tf.int32, shape=(1), name='labels')
+  labels = features['labels']
 ```
-
-Notice that I explicitly name the placeholder. We'll refer to that name later on in the model.json file. Do this for all your model outputs.
 
 #### Name the Minimization Op
 
@@ -198,18 +196,65 @@ You may find by a process of trial and error that your graph contains ops that a
 
 ### Export
 
-You are now ready to export your model for training! Export your model to the saved_model format using any of a number of the built in tensorflow APIs, as you normally would to package your model for inference. We use the estimator API with a serving input receiver function.
+You are now ready to export your model for training! Export your model to the saved_model format using any of a number of the built in tensorflow APIs, as you normally would to package your model for inference. We use the estimator API with a serving input receiver function, and our example has a single image input.
 
-The important difference here is that we must add the `experimental_mode` parameter to the `estimator.export_saved_model` call:
+The important difference here is that we must 1) set up our serving input receiver function so that it also has a placeholder for the labels and 2) add the `experimental_mode` parameter to the `estimator.export_saved_model` call.
+
+Normally my serving input receiver function might look like this:
+
+```python
+def serving_input_prediction_receiver_fn(params):
+  """
+  The serving input receiver function used for prediction only takes 
+  the image as an input
+  """
+
+  image_shape  = [None, params['target_dim'], params['target_dim'], 3]
+
+  inputs = {
+    'image': tf.placeholder(tf.float32, shape=image_shape, name='image'),
+  }
+
+  return tf.estimator.export.ServingInputReceiver(inputs, inputs)
+```
+
+To export a model for training, I need to include a placeholder for the labels. Remember that we had to pull the labels from the `feature` parameter to the `model_fn` above because the `labels` parameter is not set when exporting for training. Our serving input receiver function is effectively setting up the value to that parameter.
+
+Now my serving input receiver function looks like:
+
+```python
+def serving_input_training_receiver_fn(params):
+  """
+  The serving input receiver function used for training takes the image
+  as well as the label for input
+  """
+
+  image_shape  = [None, params['target_dim'], params['target_dim'], 3]
+  labels_shape = [None,1]
+
+  inputs = {
+    'image': tf.placeholder(tf.float32, shape=image_shape, name='image'),
+    'labels': tf.placeholder(tf.int32, shape=labels_shape, name='labels')
+  }
+
+  return tf.estimator.export.ServingInputReceiver(inputs, inputs)
+```
+
+Notice that I explicitly name the `labels` placeholder. We'll refer to that name later on in the model.json file. Do this for any of your model's outputs that are now being treated like inputs for training.
+
+Export the model with that new serving input receiver function, and set the `experimental_mode` parameter in the `estimator.export_saved_model` call to `tf.estimator.ModeKeys.TRAIN`:
 
 ```python
 def save_model(model_dir, output_dir, dims):
+  # set up params to the serving input receiver function with dims
+  params = # ...
+  
   estimator = tf.estimator.Estimator(
     model_fn=model_fn, 
     model_dir=model_dir)
   estimator.export_saved_model(
     output_dir, 
-    lambda:serving_input_receiver_fn(),
+    lambda:serving_input_training_receiver_fn(params),
     as_text=False,
     experimental_mode=tf.estimator.ModeKeys.TRAIN)
 ```
@@ -231,7 +276,7 @@ Get information about your model's input and output layers using tensorflow's sa
 ```
 $ saved_model_cli show --all --dir exported_model
 
-MetaGraphDef with tag-set: 'serve' contains the following SignatureDefs:
+MetaGraphDef with tag-set: 'train' contains the following SignatureDefs:
 
 signature_def['train']:
   The given SavedModel SignatureDef contains the following input(s):
@@ -239,6 +284,10 @@ signature_def['train']:
         dtype: DT_FLOAT
         shape: (-1, 128, 128, 3)
         name: image:0
+    inputs['labels'] tensor_info:
+        dtype: DT_INT32
+        shape: (-1, 1)
+        name: labels:0
   The given SavedModel SignatureDef contains the following output(s):
     outputs['loss'] tensor_info:
         dtype: DT_FLOAT
@@ -247,7 +296,7 @@ signature_def['train']:
   Method name is: tensorflow/supervised/training
 ```
 
-Notice that we still have a model output in the signature def and that it doesn't have anything to do with the model's labels. Instead it is the loss value. When you export a model for training, tensorflow considers the model's output to be its loss. The name of this particular node is `sigmoid_cross_entropy_loss/value` which is taken from the loss function we used in our example model:
+Notice that we have a labels key to the inputs! That's thanks to our modified serving input receiver function. We also have a model output in the signature def, but it doesn't have anything to do with the model's labels. Instead it is the loss value. When you export a model for training, tensorflow considers the model's output to be its loss. The name of this particular node is `sigmoid_cross_entropy_loss/value` which is taken from the loss function we used in our example model:
 
 ```python
 loss = tf.losses.sigmoid_cross_entropy(
@@ -258,9 +307,7 @@ loss = tf.losses.sigmoid_cross_entropy(
 
 We will also want to report this loss during mobile training, so note the name of that output for use in the model.json file.
 
-As for inputs, we have an image input with a shape. In this case the layer is named `image` (the trailing ':0' can be disregarded unless you have more than one layer with this name) and its shape is `[-1,128,128,3]`. We'll refer to those values in the model.json file.
-
-Notice that the explicitly named placeholders you added for the model's labels do not appear in the signature def. You must use the names and shapes you specified in the `model_fn`.
+As for inputs, we have an image input with a shape and label with a shape. In this case the image layer is named `image` (the trailing ':0' can be disregarded unless you have more than one layer with this name) and its shape is `[-1,128,128,3]`. Don't take the key to the inputs dictionary as the name, take the layer's name instead. Our labels input is named `labels` and its shape is `[-1,1]`. We'll refer to these values in the model.json file.
 
 ### Model.json
 
@@ -337,4 +384,4 @@ For more information about packaging models for deployment, see [Packaging-Model
 
 ~
 
-Last updated 2/5/20.
+Last updated 4/15/20.
