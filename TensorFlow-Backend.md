@@ -62,6 +62,7 @@ signature_def['serving_default']:
         dtype: DT_FLOAT
         shape: (-1, 1)
         name: sigmoid:0
+  Method name is: tensorflow/supervised/training
 ```
 
 In this case I have an input layer named `image` (the trailing ':0' can be disregarded unless you have more than one layer with this name), and two output layers. The output layer I'm interested in is `sigmoid`. Including the batch dimension, which is relevant to Tensor/IO's TensorFlow backend, the shapes are `[-1,128,128,3]` and `[-1,1]`, respectively.
