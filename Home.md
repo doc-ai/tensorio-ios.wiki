@@ -11,8 +11,8 @@ Also refer to our [Project Roadmap](https://github.com/doc-ai/tensorio-ios/wiki/
 Ensure you have updated the `s.version` in the *TensorIO.podspec* and have tagged a release matching that version on master. Then run:
 
 ```
-pod lib lint --skip-import-validation --allow-warnings
-pod trunk push TensorIO.podspec --skip-import-validation --allow-warnings
+$ pod lib lint --skip-import-validation --allow-warnings
+$ pod trunk push TensorIO.podspec --skip-import-validation --allow-warnings
 ```
 
 ~
