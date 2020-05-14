@@ -1,4 +1,4 @@
-The following has been tested with TensorFlow 1.13, 1.14, and 1.15 using the Estimator APIs.
+The following has been tested with TensorFlow 1.13, 1.14, and 1.15 using the Estimator APIs. We have also tested some models built in TF 2.0. See [tensorio/examples](https://github.com/doc-ai/tensorio/tree/master/examples) for a collection of notebooks and ios sample code demonstrating how to use the models built with them.
 
 # Inference
 
@@ -385,4 +385,4 @@ For more information about packaging models for deployment, see [Packaging-Model
 
 ~
 
-Last updated 4/15/20.
+Last updated 5/14/20.
