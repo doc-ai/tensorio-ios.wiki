@@ -32,18 +32,11 @@ Patch updates with a major.minor release will continue to target that version of
 
 ## Roadmap
 
-Also refer to our [Project Roadmap](https://github.com/doc-ai/tensorio-ios/wiki/Roadmap). Additional documentation is forthcoming.
+See [Project Roadmap](https://github.com/doc-ai/tensorio-ios/wiki/Roadmap).
 
-## Submit to Cocoapods
+## Submitting an Update
 
-Ensure you have updated the `s.version` in the *TensorIO.podspec* and have tagged a release matching that version on master. Then run:
-
-```
-$ pod lib lint --skip-import-validation --allow-warnings
-$ pod trunk push TensorIO.podspec --skip-import-validation --allow-warnings
-```
-
-For more information see [Releasing an Update](https://github.com/doc-ai/tensorio-ios/wiki/Releasing-an-Update).
+See [Releasing an Update](https://github.com/doc-ai/tensorio-ios/wiki/Releasing-an-Update).
 
 ~
 
