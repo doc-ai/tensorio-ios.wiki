@@ -27,6 +27,8 @@ $ pod lib lint --skip-import-validation --allow-warnings
 $ pod trunk push TensorIO.podspec --skip-import-validation --allow-warnings
 ```
 
+For more information see [Releasing an Update](https://github.com/doc-ai/tensorio-ios/wiki/Releasing-an-Update).
+
 ~
 
-Last Updated 5/12/20
+Last Updated 5/12/27
