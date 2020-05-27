@@ -12,6 +12,22 @@ If you are using the TensorFlow backend with Tensor/IO and require a specific bu
 <tr><td>v1.1</td><td>v1.15</td></tr>
 </table>
 
+For example, in your Podfile the following to lock yourself to the TF 1.13 backend:
+
+```rb
+pod 'TensorIO', '~> 1.0.0'
+```
+
+That version specifier ensures you will update to the latest 1.0.x builds but never 1.1.
+
+To lock yourself to the 1.15 backend, use:
+
+```rb
+pod 'TensorIO', '~> 1.1.0'
+```
+
+And so on.
+
 Patch updates with a major.minor release will continue to target that version of TensorFlow. A release that targets TensorFlow 2.0 is in progress and is hopefully forthcoming.
 
 ## Roadmap
