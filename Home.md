@@ -2,7 +2,7 @@
 
 Tensor/IO is declarative, On-Device Machine Learning for iOS, Android, and React Native, with support for packaging models, deploying them, prediction, training, and federated learning.
 
-## TensorFlow Compatability
+## TensorFlow Compatibility
 
 If you are using the TensorFlow backend with Tensor/IO and require a specific build of TensorFlow, use this table to lock Tensor/IO to a version that targets the desired build of TensorFlow.
 
