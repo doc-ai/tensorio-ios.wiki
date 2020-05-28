@@ -53,6 +53,14 @@ $ pod lib lint --skip-import-validation --allow-warnings
 $ pod trunk push TensorIO.podspec --skip-import-validation --allow-warnings
 ```
 
+In some cases it may be necessary for you reset the cocoapods cache in order to see your update. Some or all of the following may be required:
+
+```
+$ rm -rf "${HOME}/Library/Caches/CocoaPods"
+$ pod cache clean --all
+$ pod repo update
+```
+
 ~
 
 Last Updated 5/12/27
