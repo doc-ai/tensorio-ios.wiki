@@ -19,6 +19,14 @@ If `pod install` gives you trouble use `pod update` instead.
 
 For each of those example projects also bump the application target version in Xcode.
 
+## Run Tests
+
+You can run tests individually from each project, or you can run them all at the same time from the root directory with the following script:
+
+```
+$ ./run-tests.sh
+```
+
 ## When TensorIOTensorFlow is in Development
 
 If you are testing a development branch of TensorIOTensorFlow prior to its release you will need to refer to its Podspec directly. Modify the *TensorFlowExample* and *SwiftTensorFlowExample* podfiles so that they look something like:
@@ -63,4 +71,4 @@ $ pod repo update
 
 ~
 
-Last Updated 5/12/27
+Last Updated 6/1/20
