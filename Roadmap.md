@@ -64,10 +64,10 @@ _Note that as of August 1, 2019, Deployment and Federated Learning code has been
     <td>Q2 20 (May)</td>
   </tr>
   <tr>
-    <td></td>
+    <td>✅</td>
     <td>1.2.0</td>
     <td>Update TensorFlow backend to TF build 2.0</td>
-    <td>Q2 20</td>
+    <td>Q2 20 (June)</td>
   </tr>
 </table>
 
