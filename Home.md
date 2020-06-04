@@ -10,9 +10,10 @@ If you are using the TensorFlow backend with Tensor/IO and require a specific bu
 <tr><th>Tensor/IO</th><th>TensorFlow</th></tr>
 <tr><td>v1.0</td><td>v1.13</td></tr>
 <tr><td>v1.1</td><td>v1.15</td></tr>
+<tr><td>v1.2</td><td>v2.0</td></tr>
 </table>
 
-For example, in your Podfile the following to lock yourself to the TF 1.13 backend:
+For example, use the following in your Podfile to lock yourself to the TF 1.13 backend:
 
 ```rb
 pod 'TensorIO', '~> 1.0.0'
@@ -28,7 +29,9 @@ pod 'TensorIO', '~> 1.1.0'
 
 And so on.
 
-Patch updates with a major.minor release will continue to target that version of TensorFlow. A release that targets TensorFlow 2.0 is in progress and is hopefully forthcoming.
+Patch updates with a major.minor release will continue to target that version of TensorFlow. 
+
+Our v2.0 on-device build of TensorFlow will be the last major.minor update to it, as all support for building the full version of TensorFlow for iOS has been removed from TF v2.1 on.
 
 ## Roadmap
 
@@ -40,4 +43,4 @@ See [Releasing an Update](https://github.com/doc-ai/tensorio-ios/wiki/Releasing-
 
 ~
 
-Last Updated 5/12/27
+Last Updated 6/4/27
