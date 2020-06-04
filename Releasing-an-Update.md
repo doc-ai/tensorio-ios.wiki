@@ -57,8 +57,8 @@ $ rm -rf "${HOME}/Library/Caches/CocoaPods"
 Ensure you have updated the `s.version` in the *TensorIO.podspec* and have tagged a release matching that version on master. Make sure your master branch is up to date then run:
 
 ```
-$ pod lib lint --skip-import-validation --allow-warnings
-$ pod trunk push TensorIO.podspec --skip-import-validation --allow-warnings
+$ pod lib lint --allow-warnings
+$ pod trunk push TensorIO.podspec --allow-warnings
 ```
 
 In some cases it may be necessary for you reset the cocoapods cache or sync with trunk in order to see your update. Some or all of the following may be required:
@@ -71,4 +71,4 @@ $ pod repo update
 
 ~
 
-Last Updated 6/1/20
+Last Updated 6/4/20
