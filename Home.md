@@ -19,7 +19,7 @@ For example, use the following in your Podfile to lock yourself to the TF 1.13 b
 pod 'TensorIO', '~> 1.0.0'
 ```
 
-That version specifier ensures you will update to the latest Tensor/IO 1.0.x builds, which use TF 1.13, but never Tensor/IO 1.1 builds, which use TF 1.15.
+That version specifier ensures you will update to the latest Tensor/IO 1.0.x builds, which use TF 1.13, but never to Tensor/IO 1.1 builds, which use TF 1.15.
 
 To lock yourself to the 1.15 backend, use:
 
