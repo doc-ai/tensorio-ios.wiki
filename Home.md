@@ -7,7 +7,7 @@ Tensor/IO is declarative, On-Device Machine Learning for iOS, Android, and React
 If you are using the TensorFlow backend with Tensor/IO and require a specific build of TensorFlow, use this table to lock Tensor/IO to a version that targets the desired build of TensorFlow.
 
 <table>
-<tr><th>Tensor/IO</th><th>TensorFlow</th><th>Compatible with Models Built in TF</th></tr>
+<tr><th>Tensor/IO</th><th>TensorFlow Build</th><th>Compatible with Models Built in TF</th></tr>
 <tr><td>v1.0</td><td>v1.13</td><td>v1.13 - v1.15</td></tr>
 <tr><td>v1.1</td><td>v1.15</td><td>v1.15 - v2.0</td></tr>
 <tr><td>v1.2</td><td>v2.0</td><td>v2.0 - v2.2</td></tr>
