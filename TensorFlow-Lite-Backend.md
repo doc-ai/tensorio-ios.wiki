@@ -1,5 +1,7 @@
 ## Converting Models to the TensorFlow Lite Format
 
+These instructions are for TF 1.15. Instructions for TF 2.0 and higher are forthcoming.
+
 TFLite is a lightweight library used to run a subset of TensorFlow models in constrained environments, such as mobile devices. Tensor/IO includes support for TF Lite models, but to use your models with the TF Lite backend you must first convert them to that format.
 
 This process assumes you have already converted your model to the saved graph format from training checkpoints using `tf.estimator.export_saved_model` or an equivalent function. For more information see [TF Estimator export_saved_model](https://www.tensorflow.org/api_docs/python/tf/estimator/Estimator#export_saved_model).
